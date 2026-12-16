@@ -23657,5 +23657,14 @@
   "300f08b0f4efc228": "Ctrl+J y Ctrl+N bajan, Ctrl+K y Ctrl+P suben en la paleta de comandos, los menús y los selectores.",
   "54ea2211fb404bfb": "Restablecer los movimientos de Vim en listas",
   "460d80bc9c8e4e35": "Movimientos de Vim en listas",
-  "5046d4c6ae71ef8a": "ctrl j k n p arriba abajo navegar menú selector paleta de comandos emacs"
+  "5046d4c6ae71ef8a": "ctrl j k n p arriba abajo navegar menú selector paleta de comandos emacs",
+  "ac29b0467dc525e8": "Recientes",
+  "8339708b30b97198": "Buscar hilos abiertos",
+  "b9433e5406d20b68": "Buscar en todos los hilos…",
+  "73ecb6d6bb966490": "Buscar hilos abiertos…",
+  "2763be595fdda7ff": "Todos los hilos",
+  "09c020d185037554": "Hilos abiertos",
+  "3d9b354325f8f174": "Ningún hilo coincide.",
+  "1c5617cb446c6210": "Ocultar resueltos",
+  "22d174162c9ec1c5": "Incluir resueltos"
 }

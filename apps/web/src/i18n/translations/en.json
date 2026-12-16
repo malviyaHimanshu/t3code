@@ -23353,5 +23353,14 @@
   "300f08b0f4efc228": "Ctrl+J and Ctrl+N move down, Ctrl+K and Ctrl+P move up in the command palette, menus and pickers.",
   "54ea2211fb404bfb": "Reset vim motions in lists to default",
   "460d80bc9c8e4e35": "Vim motions in lists",
-  "5046d4c6ae71ef8a": "ctrl j k n p up down navigate menu picker command palette emacs"
+  "5046d4c6ae71ef8a": "ctrl j k n p up down navigate menu picker command palette emacs",
+  "ac29b0467dc525e8": "Recent",
+  "8339708b30b97198": "Search open threads",
+  "b9433e5406d20b68": "Search all threads…",
+  "73ecb6d6bb966490": "Search open threads…",
+  "2763be595fdda7ff": "All threads",
+  "09c020d185037554": "Open threads",
+  "3d9b354325f8f174": "No threads match.",
+  "1c5617cb446c6210": "Hide settled",
+  "22d174162c9ec1c5": "Include settled"
 }
