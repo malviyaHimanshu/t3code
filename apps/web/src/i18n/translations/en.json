@@ -23356,5 +23356,10 @@
   ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "215ec8bfe5df602c": "Still inserting skill instructions into this message.",
-  "3f03e263cdc77407": "Send again once they appear in the draft."
+  "3f03e263cdc77407": "Send again once they appear in the draft.",
+  "fabf341453338782": "Keyboard",
+  "300f08b0f4efc228": "Ctrl+J and Ctrl+N move down, Ctrl+K and Ctrl+P move up in the command palette, menus and pickers.",
+  "54ea2211fb404bfb": "Reset vim motions in lists to default",
+  "460d80bc9c8e4e35": "Vim motions in lists",
+  "5046d4c6ae71ef8a": "ctrl j k n p up down navigate menu picker command palette emacs"
 }

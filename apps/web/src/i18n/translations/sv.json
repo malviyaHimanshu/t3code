@@ -23497,5 +23497,10 @@
   ],
   "1d39176684bf17b3": "Det gick inte att infoga färdighetens instruktioner. Välj en fullständig, läsbar lokal färdighetsfil.",
   "215ec8bfe5df602c": "Infogar fortfarande färdighetens instruktioner i det här meddelandet.",
-  "3f03e263cdc77407": "Skicka igen när de visas i utkastet."
+  "3f03e263cdc77407": "Skicka igen när de visas i utkastet.",
+  "fabf341453338782": "Tangentbord",
+  "300f08b0f4efc228": "Ctrl+J och Ctrl+N flyttar nedåt, Ctrl+K och Ctrl+P uppåt i kommandopaletten, menyer och väljare.",
+  "54ea2211fb404bfb": "Återställ Vim-rörelser i listor",
+  "460d80bc9c8e4e35": "Vim-rörelser i listor",
+  "5046d4c6ae71ef8a": "ctrl j k n p upp ner navigera meny väljare kommandopalett emacs"
 }

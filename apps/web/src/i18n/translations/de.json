@@ -23731,5 +23731,10 @@
   ],
   "1d39176684bf17b3": "Die Skill-Anweisungen konnten nicht eingefügt werden. Wähle eine vollständige, lesbare lokale Skill-Datei.",
   "215ec8bfe5df602c": "Die Skill-Anweisungen werden noch in diese Nachricht eingefügt.",
-  "3f03e263cdc77407": "Sende erneut, sobald sie im Entwurf erscheinen."
+  "3f03e263cdc77407": "Sende erneut, sobald sie im Entwurf erscheinen.",
+  "fabf341453338782": "Tastatur",
+  "300f08b0f4efc228": "Strg+J und Strg+N bewegen nach unten, Strg+K und Strg+P nach oben – in der Befehlspalette, in Menüs und Auswahllisten.",
+  "54ea2211fb404bfb": "Vim-Bewegungen in Listen auf Standard zurücksetzen",
+  "460d80bc9c8e4e35": "Vim-Bewegungen in Listen",
+  "5046d4c6ae71ef8a": "strg ctrl j k n p hoch runter navigieren menü auswahl befehlspalette emacs"
 }

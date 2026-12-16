@@ -23768,5 +23768,10 @@
   ],
   "1d39176684bf17b3": "Impossible d'insérer les instructions de la compétence. Choisissez un fichier de compétence local complet et lisible.",
   "215ec8bfe5df602c": "Insertion des instructions de la compétence dans ce message en cours.",
-  "3f03e263cdc77407": "Renvoyez quand elles apparaissent dans le brouillon."
+  "3f03e263cdc77407": "Renvoyez quand elles apparaissent dans le brouillon.",
+  "fabf341453338782": "Clavier",
+  "300f08b0f4efc228": "Ctrl+J et Ctrl+N descendent, Ctrl+K et Ctrl+P montent dans la palette de commandes, les menus et les sélecteurs.",
+  "54ea2211fb404bfb": "Réinitialiser les mouvements Vim dans les listes",
+  "460d80bc9c8e4e35": "Mouvements Vim dans les listes",
+  "5046d4c6ae71ef8a": "ctrl j k n p haut bas naviguer menu sélecteur palette de commandes emacs"
 }

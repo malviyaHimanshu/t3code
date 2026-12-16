@@ -23669,5 +23669,10 @@
   ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
   "215ec8bfe5df602c": "Ainda inserindo as instruções da habilidade nesta mensagem.",
-  "3f03e263cdc77407": "Envie novamente quando elas aparecerem no rascunho."
+  "3f03e263cdc77407": "Envie novamente quando elas aparecerem no rascunho.",
+  "fabf341453338782": "Teclado",
+  "300f08b0f4efc228": "Ctrl+J e Ctrl+N descem, Ctrl+K e Ctrl+P sobem na paleta de comandos, nos menus e nos seletores.",
+  "54ea2211fb404bfb": "Redefinir os movimentos do Vim em listas",
+  "460d80bc9c8e4e35": "Movimentos do Vim em listas",
+  "5046d4c6ae71ef8a": "ctrl j k n p cima baixo navegar menu seletor paleta de comandos emacs"
 }

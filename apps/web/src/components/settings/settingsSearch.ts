@@ -1205,6 +1205,12 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/keybindings",
     searchTerms: [msg("keyboard shortcuts hotkeys commands bindings json")],
   },
+  {
+    id: "vim-list-navigation",
+    title: msg("Vim motions in lists"),
+    to: "/settings/keybindings",
+    searchTerms: [msg("ctrl j k n p up down navigate menu picker command palette emacs")],
+  },
   ...KEYBINDING_SEARCH_ITEMS,
   {
     id: "snap-shot-enabled",

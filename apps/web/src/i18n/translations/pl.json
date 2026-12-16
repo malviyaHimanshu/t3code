@@ -25361,5 +25361,10 @@
   ],
   "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
   "215ec8bfe5df602c": "Nadal trwa wstawianie instrukcji umiejętności do tej wiadomości.",
-  "3f03e263cdc77407": "Wyślij ponownie, gdy pojawią się w wersji roboczej."
+  "3f03e263cdc77407": "Wyślij ponownie, gdy pojawią się w wersji roboczej.",
+  "fabf341453338782": "Klawiatura",
+  "300f08b0f4efc228": "Ctrl+J i Ctrl+N przesuwają w dół, a Ctrl+K i Ctrl+P w górę w palecie poleceń, menu i selektorach.",
+  "54ea2211fb404bfb": "Przywróć domyślne ruchy Vim na listach",
+  "460d80bc9c8e4e35": "Ruchy Vim na listach",
+  "5046d4c6ae71ef8a": "ctrl j k n p góra dół nawigacja menu selektor paleta poleceń emacs"
 }
