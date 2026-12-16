@@ -11,7 +11,7 @@ import { isMacPlatform } from "@t3tools/shared/keybindings";
 import { threadRecentUse } from "@t3tools/shared/paletteSearch";
 import { useRouter } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useState } from "react";
 
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { useVisibleThreadShells } from "../../state/entities";
@@ -27,7 +27,16 @@ import {
   resolveSidebarThreadStatus,
   ThreadTopStatusLabel,
 } from "../sidebar/SidebarThreadRow";
-import { CommandFooter, CommandListHeading, CommandOverlayPopup } from "../ui/command";
+import { CommandPaletteContent } from "../CommandPaletteContent";
+import {
+  CommandCollection,
+  CommandDialog,
+  CommandDialogPopup,
+  CommandGroup,
+  CommandGroupLabel,
+  CommandItem,
+  CommandList,
+} from "../ui/command";
 import { Kbd, KbdGroup } from "../ui/kbd";
 
 // Closed popups can stay mounted, so only open ones count.
@@ -76,19 +85,32 @@ export function OpenThreadSwitcher() {
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, []);
 
-  return open ? <OpenThreadList onClose={() => setOpen(false)} /> : null;
+  return (
+    <CommandDialog open={open} onOpenChange={setOpen}>
+      <OpenThreadDialog onClose={() => setOpen(false)} />
+    </CommandDialog>
+  );
+}
+
+function OpenThreadDialog(props: { readonly onClose: () => void }) {
+  const gt = useGT();
+  return (
+    <CommandDialogPopup
+      aria-label={gt`Search open threads`}
+      className="overflow-hidden"
+      onBackdropPointerDown={props.onClose}
+    >
+      <OpenThreadList onClose={props.onClose} />
+    </CommandDialogPopup>
+  );
 }
 
 function OpenThreadList(props: { readonly onClose: () => void }) {
   const gt = useGT();
   const router = useRouter();
-  const listId = useId();
-  const headingId = useId();
   const [now] = useState(() => new Date().toISOString());
   const [query, setQuery] = useState("");
   const [includeSettled, setIncludeSettled] = useState(false);
-  const [highlight, setHighlight] = useState(0);
-  const returnFocus = useRef(document.activeElement);
   const threads = useVisibleThreadShells();
   const { projectByKey } = useProjectLookups();
   const environmentLabelById = new Map(
@@ -138,142 +160,80 @@ function OpenThreadList(props: { readonly onClose: () => void }) {
         threadRecentUse(threadSearchRecency(right.thread)) -
           threadRecentUse(threadSearchRecency(left.thread)),
     );
-  const selected = Math.min(highlight, Math.max(rows.length - 1, 0));
+  const groups = GROUP_ORDER.map((group) => ({
+    group,
+    rows: rows.filter((row) => row.group === group),
+  })).filter((entry) => entry.rows.length > 0);
 
-  const close = () => {
-    props.onClose();
-    if (returnFocus.current instanceof HTMLElement) returnFocus.current.focus();
-  };
-  const choose = (row: Row | undefined) => {
-    if (!row) return;
+  const choose = (row: Row) => {
     props.onClose();
     void router.navigate({
       to: "/$environmentId/$threadId",
       params: buildThreadRouteParams(scopeThreadRef(row.thread.environmentId, row.thread.id)),
     });
   };
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    const count = rows.length;
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      if (count > 0) {
-        setHighlight((selected + (event.key === "ArrowDown" ? 1 : -1) + count) % count);
-      }
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      choose(rows[selected]);
-    } else if (event.key === "Escape") {
-      event.preventDefault();
-      close();
-    } else if (event.key === "Tab") {
-      event.preventDefault();
-      setIncludeSettled((current) => !current);
-      setHighlight(0);
-    }
-  };
-
   const groupLabel = (group: Group) =>
     group === "needs-you" ? gt`Needs you` : group === "working" ? gt`Working` : gt`Recent`;
 
   return (
-    <div
-      className="fixed inset-0 z-[130] [-webkit-app-region:no-drag]"
-      onPointerDown={(event) => {
-        event.preventDefault();
-        close();
+    <CommandPaletteContent
+      aria-label={gt`Search open threads`}
+      mode="none"
+      items={rows.map((row) => row.key)}
+      value={query}
+      onValueChange={(next) => setQuery(next)}
+      footerActionLabel={<T>Open</T>}
+      footerTrailing={
+        <KbdGroup>
+          <Kbd>Tab</Kbd>
+          <span>{includeSettled ? <T>Hide settled</T> : <T>Include settled</T>}</span>
+        </KbdGroup>
+      }
+      inputProps={{
+        placeholder: includeSettled ? gt`Search all threads…` : gt`Search open threads…`,
+        onKeyDown: (event) => {
+          if (event.key !== "Tab") return;
+          event.preventDefault();
+          setIncludeSettled((current) => !current);
+        },
       }}
     >
-      <CommandOverlayPopup onPointerDown={(event) => event.stopPropagation()}>
-        <div className="flex min-h-0 flex-col p-2">
-          <input
-            autoFocus
-            role="combobox"
-            aria-expanded="true"
-            aria-controls={listId}
-            aria-activedescendant={rows[selected] ? `${listId}-${selected}` : undefined}
-            aria-label={gt`Search open threads`}
-            placeholder={includeSettled ? gt`Search all threads…` : gt`Search open threads…`}
-            className="mb-1 h-9 w-full rounded-sm bg-transparent px-2 text-sm outline-none placeholder:text-muted-foreground"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setHighlight(0);
-            }}
-            onKeyDown={onKeyDown}
-          />
-          <CommandListHeading id={headingId}>
-            {includeSettled ? <T>All threads</T> : <T>Open threads</T>}
-            <span className="ms-auto tabular-nums">{rows.length}</span>
-          </CommandListHeading>
-          <div
-            id={listId}
-            role="listbox"
-            aria-labelledby={headingId}
-            className="min-h-0 overflow-y-auto overscroll-contain"
-          >
-            {rows.length === 0 ? (
-              <div className="px-2 py-6 text-center text-muted-foreground text-sm">
-                <T>No threads match.</T>
-              </div>
-            ) : null}
-            {rows.map((row, index) => (
-              <div key={row.key}>
-                {index === 0 || rows[index - 1]?.group !== row.group ? (
-                  <div className="px-2 pt-2 pb-1 font-medium text-muted-foreground text-xs">
-                    {groupLabel(row.group)}
-                  </div>
-                ) : null}
-                <OpenThreadRow
-                  id={`${listId}-${index}`}
-                  row={row}
-                  now={now}
-                  selected={index === selected}
-                  environmentLabel={environmentLabelById.get(row.thread.environmentId) ?? null}
-                  lastVisitedAt={lastVisitedById[row.key]}
-                  onChoose={() => choose(row)}
-                />
-              </div>
-            ))}
-          </div>
+      {groups.length === 0 ? (
+        <div className="py-10 text-center text-sm text-muted-foreground">
+          <T>No threads match.</T>
         </div>
-        <CommandFooter>
-          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
-            <KbdGroup>
-              <Kbd>↵</Kbd>
-              <span>
-                <T>Open</T>
-              </span>
-            </KbdGroup>
-            <KbdGroup>
-              <Kbd>Tab</Kbd>
-              <span>{includeSettled ? <T>Hide settled</T> : <T>Include settled</T>}</span>
-            </KbdGroup>
-            <KbdGroup>
-              <Kbd>Esc</Kbd>
-              <span>
-                <T>Close</T>
-              </span>
-            </KbdGroup>
-          </div>
-        </CommandFooter>
-      </CommandOverlayPopup>
-    </div>
+      ) : (
+        <CommandList>
+          {groups.map((entry) => (
+            <CommandGroup items={entry.rows} key={entry.group}>
+              <CommandGroupLabel>{groupLabel(entry.group)}</CommandGroupLabel>
+              <CommandCollection>
+                {(row: Row) => (
+                  <CommandItem key={row.key} value={row.key} onClick={() => choose(row)}>
+                    <OpenThreadRow
+                      row={row}
+                      now={now}
+                      environmentLabel={environmentLabelById.get(row.thread.environmentId) ?? null}
+                      lastVisitedAt={lastVisitedById[row.key]}
+                    />
+                  </CommandItem>
+                )}
+              </CommandCollection>
+            </CommandGroup>
+          ))}
+        </CommandList>
+      )}
+    </CommandPaletteContent>
   );
 }
 
-const scrollIntoView = (node: HTMLElement | null) => node?.scrollIntoView({ block: "nearest" });
-
 function OpenThreadRow(props: {
-  readonly id: string;
   readonly row: Row;
   readonly now: string;
-  readonly selected: boolean;
   readonly environmentLabel: string | null;
   readonly lastVisitedAt: string | undefined;
-  readonly onChoose: () => void;
 }) {
-  const { row, selected } = props;
-  const { thread, project } = row;
+  const { thread, project } = props.row;
   const gt = useGT();
   const { status, topStatus } = resolveSidebarThreadStatus(
     thread,
@@ -282,15 +242,7 @@ function OpenThreadRow(props: {
     gt,
   );
   return (
-    <div
-      id={props.id}
-      ref={selected ? scrollIntoView : undefined}
-      role="option"
-      aria-selected={selected}
-      className="flex cursor-default select-none items-center gap-2.5 rounded-sm px-2 py-1.5 text-sm aria-selected:bg-accent aria-selected:text-accent-foreground"
-      onPointerDown={(event) => event.preventDefault()}
-      onClick={props.onChoose}
-    >
+    <>
       {project ? <ProjectFavicon project={project} className="size-4 shrink-0" /> : null}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="flex h-5 min-w-0 items-center gap-1.5">
@@ -311,6 +263,6 @@ function OpenThreadRow(props: {
           ) : null}
         </span>
       </span>
-    </div>
+    </>
   );
 }
