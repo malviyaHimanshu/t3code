@@ -23765,5 +23765,10 @@
   "0cae4ab011c53fe4": "Affiche les mots dans le champ de saisie pendant que vous parlez. Désactivé lorsque Réduire les animations est activé.",
   "0cc53695bcff124c": "Affiche les mots dans le champ de saisie pendant que vous parlez avec un modèle en streaming.",
   "3144dd9484d7bb4c": "Afficher les mots pendant la dictée",
-  "14f4960f2f8c29d8": "Afficher les mots dans le champ de saisie pendant que vous parlez modèle streaming transcription en direct aperçu"
+  "14f4960f2f8c29d8": "Afficher les mots dans le champ de saisie pendant que vous parlez modèle streaming transcription en direct aperçu",
+  "fabf341453338782": "Clavier",
+  "300f08b0f4efc228": "Ctrl+J et Ctrl+N descendent, Ctrl+K et Ctrl+P montent dans la palette de commandes, les menus et les sélecteurs.",
+  "54ea2211fb404bfb": "Réinitialiser les mouvements Vim dans les listes",
+  "460d80bc9c8e4e35": "Mouvements Vim dans les listes",
+  "5046d4c6ae71ef8a": "ctrl j k n p haut bas naviguer menu sélecteur palette de commandes emacs"
 }

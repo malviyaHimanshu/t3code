@@ -23666,5 +23666,10 @@
   "0cae4ab011c53fe4": "Mostra palavras no campo de texto enquanto você fala. Desativado enquanto Reduzir movimento estiver ativo.",
   "0cc53695bcff124c": "Mostra palavras no campo de texto enquanto você fala com um modelo de streaming.",
   "3144dd9484d7bb4c": "Mostrar palavras ao ditar",
-  "14f4960f2f8c29d8": "Mostrar palavras no campo de texto enquanto fala modelo streaming transcrição ao vivo prévia"
+  "14f4960f2f8c29d8": "Mostrar palavras no campo de texto enquanto fala modelo streaming transcrição ao vivo prévia",
+  "fabf341453338782": "Teclado",
+  "300f08b0f4efc228": "Ctrl+J e Ctrl+N descem, Ctrl+K e Ctrl+P sobem na paleta de comandos, nos menus e nos seletores.",
+  "54ea2211fb404bfb": "Redefinir os movimentos do Vim em listas",
+  "460d80bc9c8e4e35": "Movimentos do Vim em listas",
+  "5046d4c6ae71ef8a": "ctrl j k n p cima baixo navegar menu seletor paleta de comandos emacs"
 }
