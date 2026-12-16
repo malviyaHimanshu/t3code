@@ -23723,5 +23723,10 @@
   "08af79b31299d04c": [
     { "i": 1, "v": "v" },
     { "t": "span", "i": 2, "c": [" über ", { "i": 3, "v": "v" }] }
-  ]
+  ],
+  "fabf341453338782": "Tastatur",
+  "300f08b0f4efc228": "Strg+J und Strg+N bewegen nach unten, Strg+K und Strg+P nach oben – in der Befehlspalette, in Menüs und Auswahllisten.",
+  "54ea2211fb404bfb": "Vim-Bewegungen in Listen auf Standard zurücksetzen",
+  "460d80bc9c8e4e35": "Vim-Bewegungen in Listen",
+  "5046d4c6ae71ef8a": "strg ctrl j k n p hoch runter navigieren menü auswahl befehlspalette emacs"
 }

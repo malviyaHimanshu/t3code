@@ -23661,5 +23661,10 @@
   "08af79b31299d04c": [
     { "i": 1, "v": "v" },
     { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
-  ]
+  ],
+  "fabf341453338782": "Teclado",
+  "300f08b0f4efc228": "Ctrl+J e Ctrl+N descem, Ctrl+K e Ctrl+P sobem na paleta de comandos, nos menus e nos seletores.",
+  "54ea2211fb404bfb": "Redefinir os movimentos do Vim em listas",
+  "460d80bc9c8e4e35": "Movimentos do Vim em listas",
+  "5046d4c6ae71ef8a": "ctrl j k n p cima baixo navegar menu seletor paleta de comandos emacs"
 }
