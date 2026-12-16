@@ -36,6 +36,7 @@ import type {
   ServerRemoveKeybindingInput,
   ServerUpsertKeybindingInput,
 } from "@t3tools/contracts/server";
+import { DEFAULT_UNIFIED_SETTINGS } from "@t3tools/contracts/settings";
 import {
   mergeWithDefaultKeybindings,
   parseKeybindingWhenExpression,
@@ -77,6 +78,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { Switch } from "../ui/switch";
 import { Toggle } from "../ui/toggle";
 import { toastManager } from "../ui/toast";
 import {
@@ -102,7 +104,13 @@ import {
   whenNodeRemoveLabel,
 } from "./KeybindingsSettings.logic";
 import { SettingsGroup } from "./SettingsGroup";
-import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
+import {
+  SettingResetButton,
+  SettingsPageContainer,
+  SettingsRow,
+  SettingsSection,
+} from "./settingsLayout";
+import { useUpdateScopedSettings } from "./useScopedSettings";
 import { keybindingSearchAnchorId, useSearchableSetting } from "./settingsSearch";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -1519,6 +1527,38 @@ function useKeybindingCatalog() {
   };
 }
 
+function VimListNavigationSection() {
+  const searchableSetting = useSearchableSetting();
+  const gt = useGT();
+  const enabled = useClientSettings((settings) => settings.vimListNavigation);
+  const updateSettings = useUpdateScopedSettings();
+  return (
+    <SettingsSection title={gt`Keyboard`}>
+      <SettingsRow
+        {...searchableSetting("vim-list-navigation")}
+        description={gt`Ctrl+J and Ctrl+N move down, Ctrl+K and Ctrl+P move up in the command palette, menus and pickers.`}
+        resetAction={
+          enabled !== DEFAULT_UNIFIED_SETTINGS.vimListNavigation ? (
+            <SettingResetButton
+              ariaLabel={gt`Reset vim motions in lists to default`}
+              onClick={() =>
+                updateSettings({ vimListNavigation: DEFAULT_UNIFIED_SETTINGS.vimListNavigation })
+              }
+            />
+          ) : null
+        }
+        control={
+          <Switch
+            checked={enabled}
+            onCheckedChange={(checked) => updateSettings({ vimListNavigation: Boolean(checked) })}
+            aria-label={gt`Vim motions in lists`}
+          />
+        }
+      />
+    </SettingsSection>
+  );
+}
+
 export function KeybindingsSettingsPanel() {
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
@@ -1745,6 +1785,8 @@ export function KeybindingsSettingsPanel() {
           />
         </div>
       </SettingsSection>
+
+      <VimListNavigationSection />
 
       {!canWriteSettings ? (
         <p className="text-xs text-muted-foreground">

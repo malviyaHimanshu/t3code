@@ -13707,5 +13707,10 @@
   "bd119eaca90fe559": ["Zostaną wylogowani: ", ["clients"], "."],
   "33a463528e3f883a": "Nieużyte linki parowania też przestaną działać.",
   "bac62ec12d456c64": "Uruchamiaj z każdą sesją",
-  "18865b1ff5d8d40d": "W przeciwnym razie agenci uruchamiają go przy pierwszym użyciu jednego z jego narzędzi. Włącz dla serwera, który obserwuje pliki lub otwiera port."
+  "18865b1ff5d8d40d": "W przeciwnym razie agenci uruchamiają go przy pierwszym użyciu jednego z jego narzędzi. Włącz dla serwera, który obserwuje pliki lub otwiera port.",
+  "fabf341453338782": "Klawiatura",
+  "300f08b0f4efc228": "Ctrl+J i Ctrl+N przesuwają w dół, a Ctrl+K i Ctrl+P w górę w palecie poleceń, menu i selektorach.",
+  "54ea2211fb404bfb": "Przywróć domyślne ruchy Vim na listach",
+  "460d80bc9c8e4e35": "Ruchy Vim na listach",
+  "5046d4c6ae71ef8a": "ctrl j k n p góra dół nawigacja menu selektor paleta poleceń emacs"
 }
