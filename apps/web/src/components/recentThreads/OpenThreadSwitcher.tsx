@@ -182,8 +182,7 @@ function OpenThreadList(props: { readonly onClose: () => void }) {
       items={rows.map((row) => row.key)}
       value={query}
       onValueChange={(next) => setQuery(next)}
-      footerActionLabel={<T>Open</T>}
-      footerTrailing={
+      footer={
         <KbdGroup>
           <Kbd>Tab</Kbd>
           <span>{includeSettled ? <T>Hide settled</T> : <T>Include settled</T>}</span>
