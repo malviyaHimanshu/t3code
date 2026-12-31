@@ -12256,6 +12256,8 @@
   "b64bad46b0393fcc": "ler a execução",
   "8779da9f65deb1b4": "filtrar",
   "115c69de3202f664": "Abrir",
+  "646811bb10de1a83": "Ocultar adiadas e concluídas",
+  "1ffb658b83183a69": "Mostrar adiadas e concluídas",
   "a7cada74ffde72c4": [["count", "plural", { "=1": "1ª tentativa", "=2": "2ª tentativa", "=3": "3ª tentativa", "other": [["count"], "ª tentativa"] }]],
   "2d6ab186583e49a7": "na fila, o próximo",
   "3b6b67cac10b6869": [["count", "plural", { "one": ["na fila, ", ["count"], " à frente"], "other": ["na fila, ", ["count"], " à frente"] }]],
@@ -12887,10 +12889,6 @@
   "460d80bc9c8e4e35": "Movimentos do Vim em listas",
   "5046d4c6ae71ef8a": "ctrl j k n p cima baixo navegar menu seletor paleta de comandos emacs",
   "ac29b0467dc525e8": "Recentes",
-  "8339708b30b97198": "Pesquisar threads abertas",
   "b9433e5406d20b68": "Pesquisar todas as threads…",
-  "73ecb6d6bb966490": "Pesquisar threads abertas…",
-  "3d9b354325f8f174": "Nenhuma thread corresponde.",
-  "1c5617cb446c6210": "Ocultar concluídas",
-  "22d174162c9ec1c5": "Incluir concluídas"
+  "3d9b354325f8f174": "Nenhuma thread corresponde."
 }

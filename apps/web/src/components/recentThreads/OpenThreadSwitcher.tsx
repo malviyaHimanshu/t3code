@@ -11,11 +11,13 @@ import { isMacPlatform } from "@t3tools/shared/keybindings";
 import { threadRecentUse } from "@t3tools/shared/paletteSearch";
 import { useRouter } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
+import { AlarmClockIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { useVisibleThreadShells } from "../../state/entities";
-import { useEnvironmentIdentities } from "../../state/environments";
+import { useConnectedEnvironmentIds, useEnvironmentIdentities } from "../../state/environments";
+import { useThreadSearch } from "../../state/queries";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import type { SidebarThreadSummary } from "../../types";
 import { useUiStateStore } from "../../uiStateStore";
@@ -25,6 +27,7 @@ import { resolveThreadLastVisitedAt } from "../Sidebar.logic";
 import {
   RelativeTimeLabel,
   resolveSidebarThreadStatus,
+  SnoozeWakeLabel,
   ThreadTopStatusLabel,
 } from "../sidebar/SidebarThreadRow";
 import { CommandPaletteContent } from "../CommandPaletteContent";
@@ -53,8 +56,8 @@ const NEEDS_YOU: ReadonlySet<ThreadListStatus> = new Set([
 ]);
 const WORKING: ReadonlySet<ThreadListStatus> = new Set(["preparing", "working", "waiting"]);
 
-type Group = "needs-you" | "working" | "recent";
-const GROUP_ORDER: ReadonlyArray<Group> = ["needs-you", "working", "recent"];
+type Group = "needs-you" | "working" | "recent" | "snoozed" | "settled";
+const GROUP_ORDER: ReadonlyArray<Group> = ["needs-you", "working", "recent", "snoozed", "settled"];
 
 interface Row {
   readonly key: string;
@@ -68,7 +71,7 @@ function isOpenShortcut(event: globalThis.KeyboardEvent) {
   return mod && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "p";
 }
 
-/** ⌘P: search the threads that are still open, across every project and environment. */
+/** ⌘P: switch between open threads, or type to search snoozed and settled ones too. */
 export function OpenThreadSwitcher() {
   const [open, setOpen] = useState(false);
 
@@ -96,7 +99,7 @@ function OpenThreadDialog(props: { readonly onClose: () => void }) {
   const gt = useGT();
   return (
     <CommandDialogPopup
-      aria-label={gt`Search open threads`}
+      aria-label={gt`Search threads`}
       className="overflow-hidden"
       onBackdropPointerDown={props.onClose}
     >
@@ -110,21 +113,22 @@ function OpenThreadList(props: { readonly onClose: () => void }) {
   const router = useRouter();
   const [now] = useState(() => new Date().toISOString());
   const [query, setQuery] = useState("");
-  const [includeSettled, setIncludeSettled] = useState(false);
+  const [showClosed, setShowClosed] = useState(false);
   const threads = useVisibleThreadShells();
   const { projectByKey } = useProjectLookups();
   const environmentLabelById = new Map(
     useEnvironmentIdentities().map((environment) => [environment.environmentId, environment.label]),
   );
+  // Mounts matching older settled threads into `threads`, which shells may leave out.
+  const search = useThreadSearch(useConnectedEnvironmentIds(), query, {
+    environmentLabels: Object.fromEntries(environmentLabelById),
+    titlesOnly: true,
+  });
   const lastVisitedById = useUiStateStore((state) => state.threadLastVisitedAtById);
 
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const searching = terms.length > 0;
   const rows: Row[] = filterSearchableThreads(threads)
-    .filter(
-      (thread) =>
-        includeSettled ||
-        (thread.settledOverride !== "settled" && !effectiveSnoozed(thread, { now })),
-    )
     .map((thread) => {
       const key = scopedThreadKey(scopeThreadRef(thread.environmentId, thread.id));
       const project = projectByKey.get(`${thread.environmentId}:${thread.projectId}`) ?? null;
@@ -134,15 +138,22 @@ function OpenThreadList(props: { readonly onClose: () => void }) {
         threadWokeAt(thread, { now }),
         gt,
       );
-      const group: Group = NEEDS_YOU.has(status)
-        ? "needs-you"
-        : WORKING.has(status)
-          ? "working"
-          : "recent";
+      const group: Group =
+        thread.settledOverride === "settled"
+          ? "settled"
+          : effectiveSnoozed(thread, { now })
+            ? "snoozed"
+            : NEEDS_YOU.has(status)
+              ? "needs-you"
+              : WORKING.has(status)
+                ? "working"
+                : "recent";
       return { key, thread, project, group };
     })
     .filter((row) => {
-      if (terms.length === 0) return true;
+      if (!searching) {
+        return showClosed || (row.group !== "snoozed" && row.group !== "settled");
+      }
       const haystack = [
         row.thread.title,
         row.project?.title,
@@ -172,41 +183,50 @@ function OpenThreadList(props: { readonly onClose: () => void }) {
       params: buildThreadRouteParams(scopeThreadRef(row.thread.environmentId, row.thread.id)),
     });
   };
-  const groupLabel = (group: Group) =>
-    group === "needs-you" ? gt`Needs you` : group === "working" ? gt`Working` : gt`Recent`;
+  const groupLabels: Record<Group, string> = {
+    "needs-you": gt`Needs you`,
+    working: gt`Working`,
+    recent: gt`Recent`,
+    snoozed: gt({ context: "sidebar section" })`Snoozed`,
+    settled: gt({ context: "sidebar section" })`Settled`,
+  };
 
   return (
     <CommandPaletteContent
-      aria-label={gt`Search open threads`}
+      aria-label={gt`Search threads`}
       mode="none"
       items={rows.map((row) => row.key)}
       value={query}
       onValueChange={(next) => setQuery(next)}
       footerActionLabel={<T>Open</T>}
       footerTrailing={
-        <KbdGroup>
-          <Kbd>Tab</Kbd>
-          <span>{includeSettled ? <T>Hide settled</T> : <T>Include settled</T>}</span>
-        </KbdGroup>
+        searching ? null : (
+          <KbdGroup>
+            <Kbd>Tab</Kbd>
+            <span>
+              {showClosed ? <T>Hide snoozed and settled</T> : <T>Show snoozed and settled</T>}
+            </span>
+          </KbdGroup>
+        )
       }
       inputProps={{
-        placeholder: includeSettled ? gt`Search all threads…` : gt`Search open threads…`,
+        placeholder: gt`Search all threads…`,
         onKeyDown: (event) => {
           if (event.key !== "Tab") return;
           event.preventDefault();
-          setIncludeSettled((current) => !current);
+          if (!searching) setShowClosed((current) => !current);
         },
       }}
     >
       {groups.length === 0 ? (
         <div className="py-10 text-center text-sm text-muted-foreground">
-          <T>No threads match.</T>
+          {search.isPending ? gt`Searching…` : <T>No threads match.</T>}
         </div>
       ) : (
         <CommandList>
           {groups.map((entry) => (
             <CommandGroup items={entry.rows} key={entry.group}>
-              <CommandGroupLabel>{groupLabel(entry.group)}</CommandGroupLabel>
+              <CommandGroupLabel>{groupLabels[entry.group]}</CommandGroupLabel>
               <CommandCollection>
                 {(row: Row) => (
                   <CommandItem key={row.key} value={row.key} onClick={() => choose(row)}>
@@ -248,7 +268,12 @@ function OpenThreadRow(props: {
         <span className="flex h-5 min-w-0 items-center gap-1.5">
           <span className="min-w-0 flex-1 truncate font-medium">{thread.title}</span>
           <span className="flex shrink-0 items-center text-muted-foreground text-xs tabular-nums">
-            {topStatus ? (
+            {props.row.group === "snoozed" && thread.snoozedUntil != null ? (
+              <span className="inline-flex items-center gap-1 text-info-foreground">
+                <AlarmClockIcon aria-hidden className="size-3" />
+                <SnoozeWakeLabel snoozedUntil={thread.snoozedUntil} />
+              </span>
+            ) : topStatus ? (
               <ThreadTopStatusLabel topStatus={topStatus} status={status} thread={thread} />
             ) : (
               <RelativeTimeLabel timestamp={resolveThreadActivityTimestamp(thread)} />

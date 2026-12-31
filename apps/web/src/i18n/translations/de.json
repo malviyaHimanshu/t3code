@@ -12548,6 +12548,8 @@
   "b64bad46b0393fcc": "Lauf lesen",
   "8779da9f65deb1b4": "filtern",
   "115c69de3202f664": "Öffnen",
+  "646811bb10de1a83": "Zurückgestellte und erledigte ausblenden",
+  "1ffb658b83183a69": "Zurückgestellte und erledigte anzeigen",
   "a7cada74ffde72c4": [["count", "plural", { "=1": "1. Versuch", "=2": "2. Versuch", "=3": "3. Versuch", "other": [["count"], ". Versuch"] }]],
   "2d6ab186583e49a7": "wartet, als Nächstes dran",
   "3b6b67cac10b6869": [["count", "plural", { "one": ["wartet, ", ["count"], " davor"], "other": ["wartet, ", ["count"], " davor"] }]],
@@ -13181,10 +13183,6 @@
   "460d80bc9c8e4e35": "Vim-Bewegungen in Listen",
   "5046d4c6ae71ef8a": "strg ctrl j k n p hoch runter navigieren menü auswahl befehlspalette emacs",
   "ac29b0467dc525e8": "Zuletzt",
-  "8339708b30b97198": "Offene Threads durchsuchen",
   "b9433e5406d20b68": "Alle Threads durchsuchen…",
-  "73ecb6d6bb966490": "Offene Threads durchsuchen…",
-  "3d9b354325f8f174": "Keine passenden Threads.",
-  "1c5617cb446c6210": "Erledigte ausblenden",
-  "22d174162c9ec1c5": "Erledigte einbeziehen"
+  "3d9b354325f8f174": "Keine passenden Threads."
 }

@@ -12357,6 +12357,8 @@
   "b64bad46b0393fcc": "lire l'exécution",
   "8779da9f65deb1b4": "filtrer",
   "115c69de3202f664": "Ouvrir",
+  "646811bb10de1a83": "Masquer les fils reportés et clos",
+  "1ffb658b83183a69": "Afficher les fils reportés et clos",
   "a7cada74ffde72c4": [["count", "plural", { "=1": "1er essai", "=2": "2e essai", "=3": "3e essai", "other": [["count"], "e essai"] }]],
   "2d6ab186583e49a7": "en attente, le prochain",
   "3b6b67cac10b6869": [["count", "plural", { "one": ["en attente, ", ["count"], " devant"], "other": ["en attente, ", ["count"], " devant"] }]],
@@ -12986,10 +12988,6 @@
   "460d80bc9c8e4e35": "Mouvements Vim dans les listes",
   "5046d4c6ae71ef8a": "ctrl j k n p haut bas naviguer menu sélecteur palette de commandes emacs",
   "ac29b0467dc525e8": "Récents",
-  "8339708b30b97198": "Rechercher dans les fils ouverts",
   "b9433e5406d20b68": "Rechercher dans tous les fils…",
-  "73ecb6d6bb966490": "Rechercher dans les fils ouverts…",
-  "3d9b354325f8f174": "Aucun fil ne correspond.",
-  "1c5617cb446c6210": "Masquer les fils clos",
-  "22d174162c9ec1c5": "Inclure les fils clos"
+  "3d9b354325f8f174": "Aucun fil ne correspond."
 }

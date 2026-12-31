@@ -12294,6 +12294,8 @@
   "b64bad46b0393fcc": "leer la ejecución",
   "8779da9f65deb1b4": "filtrar",
   "115c69de3202f664": "Abrir",
+  "646811bb10de1a83": "Ocultar pospuestos y resueltos",
+  "1ffb658b83183a69": "Mostrar pospuestos y resueltos",
   "a7cada74ffde72c4": [["count", "plural", { "=1": "1.er intento", "=2": "2.º intento", "=3": "3.er intento", "other": [["count"], ".º intento"] }]],
   "2d6ab186583e49a7": "en cola, el siguiente",
   "3b6b67cac10b6869": [["count", "plural", { "one": ["en cola, ", ["count"], " delante"], "other": ["en cola, ", ["count"], " delante"] }]],
@@ -12927,10 +12929,6 @@
   "460d80bc9c8e4e35": "Movimientos de Vim en listas",
   "5046d4c6ae71ef8a": "ctrl j k n p arriba abajo navegar menú selector paleta de comandos emacs",
   "ac29b0467dc525e8": "Recientes",
-  "8339708b30b97198": "Buscar hilos abiertos",
   "b9433e5406d20b68": "Buscar en todos los hilos…",
-  "73ecb6d6bb966490": "Buscar hilos abiertos…",
-  "3d9b354325f8f174": "Ningún hilo coincide.",
-  "1c5617cb446c6210": "Ocultar resueltos",
-  "22d174162c9ec1c5": "Incluir resueltos"
+  "3d9b354325f8f174": "Ningún hilo coincide."
 }
